@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f6f2">
+    <meta name="description" content="Meet people around the world with Global.com.">
+    <title>Global.com — meet beyond borders</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Global.com home">
+        <span class="brand-mark" aria-hidden="true">g</span>
+        <span>Global.com</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#discover">Discover</a>
+        <a class="nav-link" href="#how-it-works">How it works</a>
+      </nav>
+      <button class="button button-outline" id="account-button" type="button">My account</button>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A little closer, wherever you are</p>
+          <h1 id="hero-title">Good connections<br>have <em>no borders.</em></h1>
+          <p class="hero-description">Meet kind, curious people from around the world. Start with a hello and see where it goes.</p>
+          <a class="button button-dark hero-button" href="#discover">Explore people <span aria-hidden="true">↘</span></a>
+          <div class="social-proof"><span class="avatar-stack" aria-hidden="true"><i>M</i><i>A</i><i>J</i></span><span>Global community. Meaningful conversations.</span></div>
+        </div>
+        <div class="hero-art" aria-label="Stock portraits representing people connecting">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="portrait portrait-one"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="Illustrative stock portrait, not a member profile"></div>
+          <div class="portrait portrait-two"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="Illustrative stock portrait, not a member profile"></div>
+          <span class="sparkle sparkle-one">✳</span><span class="sparkle sparkle-two">✦</span>
+          <div class="hello-bubble">A world of hellos <span>♡</span></div>
+        </div>
+      </section>
+
+      <section class="discover-section" id="discover" aria-labelledby="discover-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Your next hello</p>
+            <h2 id="discover-title">People worth meeting</h2>
+          </div>
+          <label class="search-box">
+            <span class="sr-only">Search by name or location</span>
+            <span aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" placeholder="Search people or places">
+          </label>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter profiles by location">
+          <button class="filter-chip selected" type="button" data-filter="all">Everyone</button>
+          <button class="filter-chip" type="button" data-filter="Africa">Africa</button>
+          <button class="filter-chip" type="button" data-filter="Europe">Europe</button>
+          <button class="filter-chip" type="button" data-filter="Asia">Asia</button>
+          <button class="filter-chip" type="button" data-filter="Americas">Americas</button>
+          <button class="filter-chip" type="button" data-filter="Oceania">Oceania</button>
+        </div>
+        <div class="profile-grid" id="profile-grid" aria-live="polite"></div>
+        <p class="profile-status" id="profile-status" role="status" aria-live="polite"></p>
+        <p class="empty-state" id="empty-state" hidden>No profiles match that search. Try another name or place.</p>
+      </section>
+
+      <section class="membership" id="how-it-works" aria-labelledby="membership-title">
+        <div class="membership-copy">
+          <p class="eyebrow">Membership preview</p>
+          <h2 id="membership-title">Chat starts with a clear hello.</h2>
+          <p>Proposed one-time activation: <strong>KES 950</strong> <span class="muted">(about USD 7.31)</span>. Sample partner reward: <strong>KES 200 per eligible chat</strong>.</p>
+          <p class="fine-print">Pochi payments are manual. Staff must verify each payment before activation; this site does not process refunds or partner payouts. No earnings are guaranteed.</p>
+          <button class="button button-dark" type="button" data-dialog="activation">Preview activation</button>
+        </div>
+        <div class="membership-details">
+          <div class="detail-row"><span class="detail-icon">01</span><span><strong>M-Pesa · PayPal coming soon</strong><small>Choose Pochi la Biashara now; PayPal isn't available yet.</small></span><span class="detail-state">Manual</span></div>
+          <div class="detail-row"><span class="detail-icon">02</span><span><strong>Wait for verification</strong><small>Chat stays locked until staff confirms payment.</small></span><span class="detail-state">Locked</span></div>
+          <div class="detail-row"><span class="detail-icon">03</span><span><strong>Partner rewards</strong><small>Eligibility and withdrawal rules need to be defined first.</small></span><button class="text-button" type="button" data-dialog="payout">Details</button></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">g</span><span>Global.com</span></a>
+      <p>Profile names and locations are examples; portraits are stock photos, not actual members.</p>
+      <span>© 2026 Global.com · Preview</span>
+    </footer>
+
+    <dialog class="app-dialog" id="app-dialog" aria-labelledby="dialog-title">
+      <form method="dialog"><button class="dialog-close" aria-label="Close dialog">×</button></form>
+      <div class="dialog-symbol" aria-hidden="true">♡</div>
+      <p class="eyebrow" id="dialog-eyebrow">Global.com preview</p>
+      <h2 id="dialog-title">Choose how to pay</h2>
+      <p id="dialog-copy">One-time chat activation: KES 950. Payment is made outside this site and verified manually.</p>
+      <div class="payment-flow" id="payment-flow" hidden>
+        <section class="payment-step" id="payment-step-method">
+          <button class="payment-choice" type="button" data-payment-step="mpesa">
+            <span class="provider-icon mpesa-icon">M</span>
+            <span><strong>M-Pesa</strong><small>Choose Pochi la Biashara or Till</small></span>
+            <span class="choice-arrow" aria-hidden="true">→</span>
+          </button>
+          <div class="payment-choice unavailable" aria-label="PayPal not configured">
+            <span class="provider-icon paypal-icon">P</span>
+            <span><strong>PayPal</strong><small>Payment setup is still in progress</small></span>
+            <span class="status-pill">Coming soon</span>
+          </div>
+        </section>
+        <section class="payment-step" id="payment-step-mpesa" hidden>
+          <div class="payment-choices">
+            <button class="payment-choice" type="button" data-payment-step="pochi">
+              <span><strong>Pochi la Biashara</strong><small>Pay to the business phone number</small></span>
+              <span class="choice-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="payment-choice" type="button" data-payment-step="till">
+              <span><strong>Buy Goods / Till</strong><small>Use a business Till number</small></span>
+              <span class="choice-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+          <button class="text-button payment-back" type="button" data-payment-step="method">← Payment methods</button>
+        </section>
+        <section class="payment-step" id="payment-step-pochi" hidden>
+          <div class="payee-card">
+            <span class="provider-icon mpesa-icon">M</span>
+            <span><strong>ARCHIBAND WAHINYA MBUGUA ENTERPRICES</strong><small>Pochi la Biashara</small></span>
+          </div>
+          <label class="number-label" for="pochi-number">Pochi phone number</label>
+          <div class="number-copy-row">
+            <input id="pochi-number" type="text" value="0712508316" readonly aria-label="Pochi phone number to copy">
+            <button class="button button-outline" id="copy-pochi-number" type="button">Copy number</button>
+          </div>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          <p class="payment-instructions">In M-Pesa, choose <strong>Pochi la Biashara</strong>, then send <strong>KES 950</strong> to the number above. Confirm the recipient name and amount in M-Pesa before approving.</p>
+          <p class="payment-instructions">Keep your M-Pesa confirmation message. Chat remains locked until staff manually verifies payment. If confirmed payment cannot be activated, contact the site administrator to request a refund.</p>
+          <button class="text-button payment-back" type="button" data-payment-step="mpesa">← M-Pesa options</button>
+        </section>
+        <section class="payment-step" id="payment-step-till" hidden>
+          <p class="payment-instructions">A Till number hasn't been configured yet. Don't send payment to a different number. Choose Pochi la Biashara or go back.</p>
+          <button class="text-button payment-back" type="button" data-payment-step="mpesa">← M-Pesa options</button>
+        </section>
+      </div>
+      <p class="security-note">Never share your M-Pesa PIN, password, or one-time code. This site does not take or verify payments automatically.</p>
+      <form method="dialog"><button class="button button-dark dialog-done">Got it</button></form>
+    </dialog>
+    <dialog class="app-dialog profile-dialog" id="profile-dialog" aria-labelledby="profile-dialog-title">
+      <form method="dialog"><button class="dialog-close" aria-label="Close profile form">×</button></form>
+      <div class="dialog-symbol" aria-hidden="true">+</div>
+      <p class="eyebrow">Create your account</p>
+      <h2 id="profile-dialog-title">Create your profile</h2>
+      <p class="profile-form-note">This local preview saves your display name, age, and location in this browser only. Your legal name is discarded after submission, not displayed or verified. Profiles aren't published or shared.</p>
+      <form class="profile-form" id="profile-form">
+        <label for="legal-name">Full legal name</label>
+        <input id="legal-name" name="legalName" type="text" autocomplete="name" maxlength="120" required>
+
+        <label for="display-name">Name to display</label>
+        <input id="display-name" name="displayName" type="text" autocomplete="nickname" maxlength="40" required>
+
+        <label for="profile-age">Age</label>
+        <input id="profile-age" name="age" type="number" min="18" max="120" step="1" inputmode="numeric" required>
+        <small class="field-help">You must be 18 or older to use this dating-site preview.</small>
+
+        <label for="profile-location">Location</label>
+        <input id="profile-location" name="location" type="text" autocomplete="address-level2" maxlength="100" placeholder="City, country" required>
+        <div class="profile-form-actions">
+          <button class="button button-outline" id="cancel-profile" type="button">Cancel</button>
+          <button class="button button-dark" type="submit">Save profile</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="dialog-backdrop" id="dialog-backdrop" hidden></div>
+  </body>
+</html>
